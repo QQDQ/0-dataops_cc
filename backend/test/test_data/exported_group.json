@@ -1,0 +1,143 @@
+{
+  "alias": "",
+  "children": [
+    {
+      "alias": "",
+      "children": [],
+      "description": "",
+      "devicePath": "f.d-ww",
+      "iotPoints": [
+        {
+          "dataType": "Double",
+          "jsonPath": "$.ww",
+          "mapping": "ww",
+          "name": "ww",
+          "type": "measurement"
+        }
+      ],
+      "kbTags": [],
+      "metadata": {},
+      "mqttPublishEnabled": true,
+      "mqttPublishInterval": 10,
+      "name": "d-ww",
+      "namespace": "f/d-ww",
+      "type": "device"
+    },
+    {
+      "alias": "",
+      "children": [],
+      "description": "",
+      "devicePath": "f.d-ee",
+      "iotPoints": [
+        {
+          "dataType": "Double",
+          "description": "asdasd",
+          "jsonPath": "values.temp",
+          "mapping": "f/a",
+          "name": "temp",
+          "type": "measurement"
+        }
+      ],
+      "kbTags": [],
+      "metadata": {
+        "a": "1"
+      },
+      "mqttPublishEnabled": true,
+      "mqttPublishInterval": 10,
+      "name": "d-ee",
+      "namespace": "f/d-ee",
+      "type": "device"
+    },
+    {
+      "alias": "",
+      "children": [],
+      "description": "",
+      "devicePath": "f.mydevice1",
+      "iotPoints": [
+        {
+          "dataType": "Double",
+          "jsonPath": "$.temp",
+          "mapping": "a/a",
+          "name": "temp",
+          "type": "measurement"
+        }
+      ],
+      "kbTags": [],
+      "metadata": {},
+      "mqttPublishEnabled": true,
+      "mqttPublishInterval": 10,
+      "name": "mydevice1",
+      "namespace": "f/mydevice1",
+      "type": "device"
+    },
+    {
+      "alias": "",
+      "children": [
+        {
+          "alias": "",
+          "children": [],
+          "description": "",
+          "devicePath": "f.line1.test",
+          "iotPoints": [
+            {
+              "dataType": "Double",
+              "description": "t",
+              "jsonPath": "$.t",
+              "mapping": "t",
+              "name": "t",
+              "type": "measurement"
+            },
+            {
+              "dataType": "Double",
+              "jsonPath": "$.t2",
+              "mapping": "t",
+              "name": "t2",
+              "type": "measurement"
+            }
+          ],
+          "kbTags": [],
+          "metadata": {
+            "1": "1",
+            "q": "q"
+          },
+          "mqttPublishEnabled": true,
+          "mqttPublishInterval": 10,
+          "name": "test",
+          "namespace": "f/line1/test",
+          "type": "device"
+        }
+      ],
+      "description": "wqeqmasdklqlkwennkqwklneklqwkelklqwekl",
+      "devicePath": "f.line1",
+      "metadata": {
+        "b": "s",
+        "loc": "sh"
+      },
+      "name": "line1",
+      "namespace": "f/line1",
+      "type": "group"
+    },
+    {
+      "alias": "测试导入设备",
+      "children": [],
+      "description": "测试导入到组节点下",
+      "devicePath": "f.test_import_device_1770905538",
+      "iotPoints": [],
+      "kbTags": [],
+      "metadata": {
+        "source": "test"
+      },
+      "mqttPublishEnabled": true,
+      "mqttPublishInterval": 15,
+      "name": "test_import_device_1770905538",
+      "namespace": "f/test_import_device_1770905538",
+      "type": "device"
+    }
+  ],
+  "description": "",
+  "devicePath": "f",
+  "metadata": {},
+  "name": "f",
+  "namespace": "f",
+  "type": "group"
+}

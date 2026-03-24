@@ -1,0 +1,30 @@
+server:
+  port: 8003
+  host: "0.0.0.0"
+  mode: "debug"
+  disableAuth: false
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "dataops"
+  password: "dataops123"
+  dbname: "dataops"
+  sslmode: "disable"
+  maxOpenConns: 100
+  maxIdleConns: 10
+
+datalayers:
+  address: "localhost:8360"
+  username: "admin"
+  password: "public"
+
+log:
+  level: "info"
+  output: "console"
+  file: "log/m3-service.log"
+  maxSize: 100
+  maxBackups: 5
+  maxAge: 7
+  compress: true
+

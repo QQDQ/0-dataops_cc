@@ -1,0 +1,623 @@
+@import './mixins.scss';
+@import './neuronex-variables.scss';
+
+// 通用工具类
+.common-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.common-inline-block {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.ellipsis {
+  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.base-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.base-flex-inline-center {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.base-flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.base-flex-right {
+  display: flex;
+  justify-content: right;
+  align-items: center;
+}
+
+.base-vertical-align-middle {
+  vertical-align: middle
+}
+
+.base-cursor-pointer {
+  cursor: pointer;
+}
+
+// 页面标题
+.page-title {
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 32px;
+  color: $--page-title-color;
+}
+
+// 间距工具类
+.margin-right-8 { margin-right: 8px; }
+.margin-right-10 { margin-right: 10px; }
+.margin-right-16 { margin-right: 16px; }
+.margin-right-48 { margin-right: 48px; }
+.margin-left-0 { margin-left: 0; }
+.margin-bottom-8 { margin-bottom: 8px; }
+.margin-bottom-10 { margin-bottom: 10px; }
+.margin-bottom-16 { margin-bottom: 16px; }
+.margin-bottom-24 { margin-bottom: 24px; }
+.margin-top-8 { margin-top: 8px; }
+.margin-top-16 { margin-top: 16px; }
+.margin-top-48 { margin-top: 48px; }
+
+// Element Plus 表单定制
+.el-form {
+  &--label-top {
+    .el-form-item__label {
+      padding: 0;
+    }
+  }
+}
+
+.el-form-item__content>.el-row {
+  width: 100%;
+}
+
+.el-form-item__label {
+  height: auto;
+}
+
+.el-form--label-top .el-form-item .el-form-item__label {
+  display: inline-block;
+}
+
+.el-form-item__error {
+  white-space: nowrap;
+}
+
+.el-form--label-top {
+  .el-form-item {
+    margin-bottom: 24px;
+    .el-form-item__label {
+      margin-right: 0;
+      padding: 0;
+      line-height: 20px !important;
+      color: #343741 !important;
+    }
+    .el-form-item__content {
+      line-height: 32px;
+      color: #343741 !important;
+    }
+  }
+}
+
+// Element Plus Collapse 定制
+.collapse-border.el-collapse {
+  border-top: 1px solid $--color-border-primary;
+  .el-collapse-item__header {
+    min-height: 48px;
+    height: auto;
+    padding: 4px 0 4px 16px;
+    border-bottom: 1px solid $--color-border-primary;
+    &.is-active {
+      border-bottom: 1px solid $--color-border-primary;
+    }
+  }
+  .el-collapse-item {
+    border-right: 1px solid $--color-border-primary;
+    border-left: 1px solid $--color-border-primary;
+  }
+  .el-collapse-item__content {
+    padding: 16px 16px;
+    section {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+.el-collapse-item__header {
+  background-color: $--color-bg-content;
+  font-size: 14px;
+}
+
+.el-collapse-item__content {
+  background-color: $--color-bg-content;
+  font-size: 14px;
+}
+
+.el-collapse-item__wrap {
+  border-bottom: 1px solid $--color-border-primary;
+}
+
+// Element Plus Drawer 定制
+.el-drawer {
+  .el-drawer__header {
+    height: 80px;
+    border-bottom: 1px solid #E2E7EA;
+    padding: 24px;
+    margin-bottom: 0;
+    .el-drawer__title {
+      font-size: 18px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 32px;
+      text-align: left;
+      color:#1D1D1D;
+    }
+  }
+  .el-drawer__body {
+    padding: 24px;
+  }
+  .el-drawer__footer{
+    height: 64px;
+    padding: 16px 40px;
+    border-top: 1px solid #E2E7EA;
+  }
+}
+
+// Element Plus Input 定制
+.el-input {
+  line-height: 32px;
+  .el-input-group__prepend {
+    line-height: 30px;
+    border-radius: $--border-radius-small 0 0 $--border-radius-small;
+  }
+  .el-input__wrapper {
+    line-height: 32px;
+    height: 32px;
+    border-radius: $--border-radius-small;
+  }
+  .el-input-group__append {
+    line-height: 30px;
+    border-radius: 0 $--border-radius-small $--border-radius-small 0;
+  }
+}
+
+.el-input.el-input-group--prepend {
+  .el-input__wrapper {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+}
+
+.el-input.el-input-group--append {
+  .el-input__wrapper {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.input-normal.el-input {
+  line-height: 32px;
+  .el-input__inner {
+    line-height: 32px;
+    height: 32px;
+  }
+}
+
+// Element Plus InputNumber 定制
+.el-input-number {
+  height: 32px;
+  line-height: 32px;
+  .el-input-number__decrease, .el-input-number__increase {
+    width: 28px;
+    height: 30px;
+  }
+  .el-input-number__decrease {
+    border-radius: $--border-radius-small 0 0 $--border-radius-small;
+  }
+  .el-input-number__increase {
+    border-radius: 0 $--border-radius-small $--border-radius-small 0;
+  }
+}
+
+.input-number-normal.el-input-number.is-controls-right {
+  line-height: 32px;
+  .el-input-number__decrease {
+    line-height: 16px;
+  }
+  .el-input-number__increase {
+    line-height: 16px;
+  }
+  .el-input {
+    line-height: 32px;
+    .el-input__inner {
+      line-height: 32px;
+      height: 32px;
+    }
+  }
+}
+
+// Element Plus Select 定制
+.el-select {
+  width: 100%;
+  .el-select__caret.el-select__icon {
+    line-height: 32px;
+    height: 32px;
+  }
+  .el-select__wrapper {
+    line-height: 32px;
+    height: 32px;
+    border-radius: $--border-radius-small;
+  }
+}
+
+.select-normal.el-select {
+  .el-select__caret.el-input__icon {
+    line-height: 32px;
+    height: 32px;
+  }
+  .el-input {
+    line-height: 32px;
+    .el-input__inner {
+      line-height: 32px;
+      height: 32px;
+    }
+  }
+}
+
+.select-multi.el-select {
+  .el-select__wrapper {
+    line-height: 32px;
+    height: auto;
+    padding: 1px 12px;
+    .el-tag.is-closable {
+      max-width: 300px !important;
+    }
+  }
+}
+
+// Element Plus Button 定制
+.el-button {
+  height: 32px;
+  min-height: 32px;
+  padding: 6px 16px;
+  border-radius: $--border-radius-small;
+}
+
+.el-button+.el-button {
+  margin-left: 16px;
+}
+
+.el-button--small {
+  font-size: 14px;
+}
+
+.button-no-margin-left {
+  margin-left: 0 !important;
+}
+
+// Element Plus Dropdown 定制
+.el-dropdown-menu {
+  padding: 5px 0;
+  border-radius: $--border-radius-small;
+  .el-dropdown-menu__item {
+    padding: 10px 16px !important;
+    line-height: 22px;
+  }
+}
+
+.el-dropdown-menu__item {
+  [class^='el-icon-'],
+  [class*=' el-icon-'] {
+    font-size: 16px;
+    margin-right: 8px;
+  }
+}
+
+// Element Plus Tooltip 定制
+.el-popper.is-dark {
+  padding: 4px 8px !important;
+  background: #071927 !important;
+  color: #fff;
+  font-size: 12px;
+  .el-popper__arrow::before {
+    background: #071927 !important;
+    right: 0;
+  }
+  label {
+    color: #fff;
+  }
+}
+
+.el-popper.is-customized {
+  padding: 6px 12px;
+  background: #595d69;
+  color: #fff;
+  font-size: 14px;
+  .el-popper__arrow::before {
+    background: #595d69;
+    right: 0;
+  }
+}
+
+// Element Plus Pagination 定制
+.el-pagination {
+  .btn-prev,
+  .btn-next {
+    background-color: inherit !important;
+    border: 1px solid $--border-color;
+    border-radius: $--border-radius-small;
+  }
+  .el-pager {
+    .number {
+      background-color: inherit !important;
+      color: $--regular-text;
+      border: 1px solid $--border-color;
+      border-radius: $--border-radius-small;
+
+      &:hover {
+        color: $--color-primary !important;
+      }
+
+      &.is-active {
+        border-color: $--color-primary;
+        color: $--color-primary !important;
+      }
+    }
+  }
+}
+
+// Element Plus Table 定制
+.base-table-border,
+.el-table--border {
+  border: 1px solid $--table-border-color;
+  border-radius: 8px;
+  &::before,
+  &::after {
+    display: none;
+  }
+  .el-table__border-left-patch {
+    display: none;
+  }
+  .el-table__inner-wrapper {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+  .el-table__cell {
+    padding: 15px 0px;
+    .cell {
+      line-height: 24px;
+    }
+  }
+  .el-table__header {
+    tr {
+      th {
+        padding: 16px 0;
+        background-color: $--table-header-bg-color !important;
+        border-right: none;
+        &.show-right-border {
+          border-right: 1px solid $--table-border-color;
+        }
+      }
+      th > .cell{
+        line-height: 20px;
+        color: $--page-title-color;
+      }
+    }
+  }
+  .el-table__body {
+    border-bottom: none;
+
+    tbody {
+      .el-table__cell {
+        border-right: none!important;
+        border-color: $--table-border-color;
+      }
+      tr:last-child {
+        td {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}
+
+.table-row-click {
+  cursor: pointer;
+}
+
+.base-table-name-col {
+  color: $--color-primary;
+  cursor: pointer;
+  .is-disabled {
+    cursor: not-allowed;
+  }
+}
+
+// Element Plus Dialog 定制
+.base-dialog {
+  border-radius: 8px;
+  .el-dialog__header {
+    margin-right: 0px;
+    padding: 16px 24px;
+    border-bottom: 1px solid $--table-border-color;
+    line-height: 22px;
+    .el-dialog__title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+    .el-dialog__headerbtn {
+      top: 2px;
+      .el-dialog__close {
+        font-size: 20px;
+      }
+    }
+  }
+  .el-dialog__body {
+    padding: 24px;
+  }
+  .el-dialog__footer {
+    padding-top: 0px;
+  }
+}
+
+// Element Plus Tabs 定制
+.el-tabs {
+  .el-tabs__header {
+    .el-tabs__active-bar {
+      height: 3px;
+    }
+    .el-tabs__nav-wrap::after {
+      height: 3px;
+      background-color: #e8e8e8;
+    }
+  }
+}
+
+// Element Plus Switch 定制
+.el-switch.is-checked .el-switch__core {
+  border-color: #00B173;
+  background-color: #00B173;
+  .el-switch__action {
+    background-color: #FFFFFF;
+    .el-icon.is-loading {
+      color: #FFFFFF;
+    }
+  }
+}
+
+// 卡片样式
+.base-card {
+  border-radius: 8px;
+  border: 1px solid $--base-card-border-color;
+  .el-card__header {
+    padding: 6px 24px;
+    border: none;
+    background-color: $--base-card-header-bg-color;
+    color: $--page-title-color;
+    font-weight: 600;
+  }
+  .el-card__body {
+    padding: 24px;
+  }
+}
+
+// 状态标签
+.base-status-tag {
+  padding: 2px 12px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 24px;
+  color: #343741;
+  border: none;
+  text-align:center;
+  vertical-align: unset;
+  .el-tag__content {
+    font-size: 14px;
+  }
+}
+
+// 链接样式
+a {
+  text-decoration: none;
+  color: $--color-primary;
+}
+
+// 按钮样式
+.primary-btn {
+  border-radius: $--border-radius-small;
+  .iconfont {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    margin-right: 8px !important;
+    display: flex;
+    align-items: center;
+  }
+  span {
+    font-weight: 500;
+    font-size: 14px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.base-white-button {
+  height: 32px;
+  padding: 6px 16px;
+  border-radius: $--border-radius-small;
+  border: 1px solid #D0D4DC;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+}
+
+.base-white-button:hover {
+  color: #1D1D1D;
+  border: 1px solid #D0D4DC;
+}
+
+.base-commit-button {
+  height: 32px;
+  padding: 6px 16px;
+  border-radius: $--border-radius-small;
+  border: none;
+  background:#189BFE;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  color: #FFFFFF;
+}
+
+.base-text-button {
+  height: 20px;
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  color: #189BFE;
+  border: none;
+  padding: 0;
+  margin: 0 0 0 16px;
+}
+
+// 其他工具类
+.red-text {
+  color: $--red-color;
+}
+
+.base-float-right {
+  float: right;
+}
+
+.popper-content {
+  word-break: break-word!important;
+}
+
+.el-loading-mask {
+  z-index: 2;
+}
+

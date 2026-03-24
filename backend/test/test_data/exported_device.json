@@ -1,0 +1,25 @@
+{
+  "alias": "",
+  "data": {
+    "temp": 2.1
+  },
+  "description": "",
+  "devicePath": "f.mydevice1",
+  "iotPoints": [
+    {
+      "dataType": "Double",
+      "jsonPath": "$.temp",
+      "mapping": "a/a",
+      "name": "temp",
+      "type": "measurement"
+    }
+  ],
+  "kbTags": [],
+  "metadata": {},
+  "mqttPublishEnabled": true,
+  "mqttPublishInterval": 10,
+  "name": "mydevice1",
+  "namespace": "f/mydevice1",
+  "timestamp": 1770904809219,
+  "type": "device"
+}

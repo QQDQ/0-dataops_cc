@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package m5;
+
+option go_package = "github.com/emqx/dataops-backend/api/m5;m5";
+
+// M5 Service - 数据分析与可视化服务
+service M5Service {
+  // 数据查询
+  rpc QueryData(QueryDataRequest) returns (QueryDataResponse);
+  
+  // 仪表板管理
+  rpc CreateDashboard(CreateDashboardRequest) returns (Dashboard);
+  rpc GetDashboard(GetDashboardRequest) returns (Dashboard);
+  rpc UpdateDashboard(UpdateDashboardRequest) returns (Dashboard);
+  rpc DeleteDashboard(DeleteDashboardRequest) returns (DeleteDashboardResponse);
+  rpc ListDashboards(ListDashboardsRequest) returns (ListDashboardsResponse);
+}
+
+// 数据查询请求
+message QueryDataRequest {
+  string sql = 1;
+  map<string, string> parameters = 2;
+}
+
+// 数据查询响应
+message QueryDataResponse {
+  repeated string columns = 1;
+  repeated Row rows = 2;
+}
+
+// 数据行
+message Row {
+  repeated string values = 1;
+}
+
+// 仪表板
+message Dashboard {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string config = 4; // JSON 配置
+  int64 created_at = 5;
+  int64 updated_at = 6;
+}
+
+// 创建仪表板请求
+message CreateDashboardRequest {
+  string name = 1;
+  string description = 2;
+  string config = 3;
+}
+
+// 获取仪表板请求
+message GetDashboardRequest {
+  string id = 1;
+}
+
+// 更新仪表板请求
+message UpdateDashboardRequest {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string config = 4;
+}
+
+// 删除仪表板请求
+message DeleteDashboardRequest {
+  string id = 1;
+}
+
+message DeleteDashboardResponse {
+  bool success = 1;
+}
+
+// 列出仪表板请求
+message ListDashboardsRequest {
+  string search = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message ListDashboardsResponse {
+  repeated Dashboard dashboards = 1;
+  int32 total = 2;
+}
+

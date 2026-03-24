@@ -1,0 +1,138 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: dataops-postgres
+    environment:
+      POSTGRES_USER: dataops
+      POSTGRES_PASSWORD: dataops123
+      POSTGRES_DB: dataops
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dataops"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  datalayers:
+    image: datalayers/datalayers:v2.3.13
+    container_name: dataops-datalayers
+    ports:
+      - "8360:8360"
+      - "8361:8361"
+    # 测试环境下不挂载持久化目录，数据随容器生命周期一起销毁
+    # 如果需要持久化，可取消注释下面这一行，并根据需要调整主机路径：
+    # volumes:
+    #   - ~/data/datalayers:/var/lib/datalayers
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8360/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  emqx:
+    image: emqx/emqx-enterprise:5.8.4
+    container_name: dataops-emqx
+    ports:
+      - "1883:1883"
+      - "18083:18083"
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.gateway
+    container_name: dataops-gateway
+    ports:
+      - "8070:8070"
+    environment:
+      - CONFIG_FILE=/app/etc/gateway.yaml
+    volumes:
+      - ../etc:/app/etc
+      - ../log:/app/log
+    depends_on:
+      postgres:
+        condition: service_healthy
+      m1-service:
+        condition: service_started
+      m3-service:
+        condition: service_started
+      m4-service:
+        condition: service_started
+      m5-service:
+        condition: service_started
+
+  m1-service:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.m1
+    container_name: dataops-m1
+    ports:
+      - "8001:8001"
+    environment:
+      - CONFIG_FILE=/app/etc/m1-service.yaml
+    volumes:
+      - ../etc:/app/etc
+      - ../log:/app/log
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  m3-service:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.m3
+    container_name: dataops-m3
+    ports:
+      - "8003:8003"
+    environment:
+      - CONFIG_FILE=/app/etc/m3-service.yaml
+    volumes:
+      - ../etc:/app/etc
+      - ../log:/app/log
+    depends_on:
+      postgres:
+        condition: service_healthy
+      datalayers:
+        condition: service_healthy
+
+  m4-service:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.m4
+    container_name: dataops-m4
+    ports:
+      - "8004:8004"
+    environment:
+      - CONFIG_FILE=/app/etc/m4-service.yaml
+    volumes:
+      - ../etc:/app/etc
+      - ../log:/app/log
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  m5-service:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.m5
+    container_name: dataops-m5
+    ports:
+      - "8005:8005"
+    environment:
+      - CONFIG_FILE=/app/etc/m5-service.yaml
+    volumes:
+      - ../etc:/app/etc
+      - ../log:/app/log
+    depends_on:
+      postgres:
+        condition: service_healthy
+      datalayers:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+

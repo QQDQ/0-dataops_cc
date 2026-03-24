@@ -1,0 +1,50 @@
+server:
+  port: 8070
+  host: "0.0.0.0"
+  mode: "debug"
+  disableAuth: false
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "dataops"
+  password: "dataops123"
+  dbname: "dataops"
+  sslmode: "disable"
+  maxOpenConns: 100
+  maxIdleConns: 10
+
+datalayers:
+  address: "localhost:8360"
+  username: "admin"
+  password: "public"
+
+log:
+  level: "info"
+  output: "console"
+  file: "log/gateway.log"
+  maxSize: 100
+  maxBackups: 5
+  maxAge: 7
+  compress: true
+
+jwt:
+  secret: "your-secret-key-change-in-production"
+  expiration: "24h"
+
+services:
+  # 后端服务地址配置（gRPC 地址）
+  # Gateway 会自动将 gRPC 地址转换为 HTTP 地址进行反向代理
+  # 转换规则：HTTP 端口 = gRPC 端口 + 10000
+  # 例如: localhost:8001 -> http://localhost:18001
+  m1Service: "localhost:8001"  # 对应 HTTP: http://localhost:18001
+  m3Service: "localhost:8003"  # 对应 HTTP: http://localhost:18003
+  m4Service: "localhost:8004"  # 对应 HTTP: http://localhost:18004
+  m5Service: "localhost:8005"  # 对应 HTTP: http://localhost:18005
+
+security:
+  # AES-256 加密密钥（32字节，Base64编码）
+  # 生产环境请使用环境变量或密钥管理服务
+  # 生成32字节密钥示例: echo -n "12345678901234567890123456789012" | base64
+  encryptionKey: "MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI="
+

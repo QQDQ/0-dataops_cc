@@ -1,0 +1,211 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "0JJy9",
+      "x": 0,
+      "y": 0,
+      "name": "01 登录页",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/01-login.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "Sc2n1",
+      "x": 520,
+      "y": 0,
+      "name": "02 M1 资产模型",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/02-m1-asset-welcome.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "LBHEf",
+      "x": 1040,
+      "y": 0,
+      "name": "03 M1 节点详情",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/03-m1-nodelist.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "m5ADJ",
+      "x": 1560,
+      "y": 0,
+      "name": "04 M3 多模态",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/04-m3.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "wRwNY",
+      "x": 0,
+      "y": 941,
+      "name": "05 M4 工作流",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/05-m4.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "nTVHC",
+      "x": 520,
+      "y": 941,
+      "name": "06 M5 数据分析",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/06-m5.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "iDceP",
+      "x": 1040,
+      "y": 941,
+      "name": "07 M6 AI智能体",
+      "width": 480,
+      "height": 700,
+      "fill": {
+        "type": "image",
+        "enabled": true,
+        "url": "screenshots/07-m6.png",
+        "mode": "fit"
+      },
+      "layout": "none"
+    },
+    {
+      "type": "context",
+      "id": "nIbqZ",
+      "x": 1560,
+      "y": 941,
+      "name": "UI 截图说明",
+      "width": 360,
+      "height": "fit_content(300)",
+      "content": "## EMQX DataOps 前端全页面截图\n\n基于运行中前端 (localhost:8080) 实际截取\n\n### 页面列表\n1. **登录页** - 渐变背景+居中卡片\n2. **M1 资产模型** - 欢迎页+资产树\n3. **M1 节点详情** - 选中 factory1 的配置面板\n4. **M3** 多模态数据管理 - 待开发\n5. **M4** 工作流引擎 - 待开发\n6. **M5** 数据分析与可视化 - 待开发\n7. **M6** AI 运维智能体 - 待开发\n\n截图时间: 2026-03-08"
+    },
+    {
+      "type": "text",
+      "id": "ToB1N",
+      "x": 0,
+      "y": 710,
+      "name": "label1",
+      "fill": "#1d1d1d",
+      "content": "01 登录",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    },
+    {
+      "type": "text",
+      "id": "d1qfI",
+      "x": 520,
+      "y": 710,
+      "name": "label2",
+      "fill": "#1d1d1d",
+      "content": "02 M1 资产模型",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    },
+    {
+      "type": "text",
+      "id": "2CaiY",
+      "x": 1040,
+      "y": 710,
+      "name": "label3",
+      "fill": "#1d1d1d",
+      "content": "03 M1 节点详情",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    },
+    {
+      "type": "text",
+      "id": "icwlT",
+      "x": 1560,
+      "y": 710,
+      "name": "label4",
+      "fill": "#1d1d1d",
+      "content": "04 M3",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    },
+    {
+      "type": "text",
+      "id": "LKlMV",
+      "x": 0,
+      "y": 1450,
+      "name": "l5",
+      "fill": "#1d1d1d",
+      "content": "05 M4",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    },
+    {
+      "type": "text",
+      "id": "reGuj",
+      "x": 520,
+      "y": 1450,
+      "name": "l6",
+      "fill": "#1d1d1d",
+      "content": "06 M5",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    },
+    {
+      "type": "text",
+      "id": "ArKSK",
+      "x": 1040,
+      "y": 1450,
+      "name": "l7",
+      "fill": "#1d1d1d",
+      "content": "07 M6",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "fontWeight": "600"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+server:
+  port: 8001
+  host: "0.0.0.0"
+  mode: "debug"
+  disableAuth: false
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "dataops"
+  password: "dataops123"
+  dbname: "dataops"
+  sslmode: "disable"
+  maxOpenConns: 100
+  maxIdleConns: 10
+
+datalayers:
+  host: "localhost"
+  port: 8360
+  username: "admin"
+  password: "public"
+  database: "m1_dataops"
+  table: "m1_metrics"  # v2.0 新表名
+  ttl: "90d"
+
+log:
+  level: "info"
+  output: "console"
+  file: "log/m1-service.log"
+  maxSize: 100
+  maxBackups: 5
+  maxAge: 7
+  compress: true
+
+jwt:
+  secret: "your-secret-key-change-in-production"
+  expiration: "24h"
+
+security:
+  # AES-256 加密密钥（32字节，Base64编码）
+  # 生产环境请使用环境变量或密钥管理服务
+  # 生成32字节密钥示例: echo -n "12345678901234567890123456789012" | base64
+  encryptionKey: "MTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTI="
+

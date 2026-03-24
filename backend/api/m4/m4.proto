@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package m4;
+
+option go_package = "github.com/emqx/dataops-backend/api/m4;m4";
+
+// M4 Service - 工作流引擎服务
+service M4Service {
+  // 规则管理
+  rpc CreateRule(CreateRuleRequest) returns (Rule);
+  rpc GetRule(GetRuleRequest) returns (Rule);
+  rpc UpdateRule(UpdateRuleRequest) returns (Rule);
+  rpc DeleteRule(DeleteRuleRequest) returns (DeleteRuleResponse);
+  rpc ListRules(ListRulesRequest) returns (ListRulesResponse);
+  
+  // 规则执行
+  rpc EnableRule(EnableRuleRequest) returns (EnableRuleResponse);
+  rpc DisableRule(DisableRuleRequest) returns (DisableRuleResponse);
+  
+  // 事件触发（内部调用）
+  rpc TriggerEvent(TriggerEventRequest) returns (TriggerEventResponse);
+}
+
+// 规则
+message Rule {
+  string id = 1;
+  string name = 2;
+  string asset_id = 3;
+  string condition = 4; // SQL-like 或 Python 脚本
+  string action = 5; // alert | trigger_ai
+  bool enabled = 6;
+  int64 created_at = 7;
+  int64 updated_at = 8;
+}
+
+// 创建规则请求
+message CreateRuleRequest {
+  string name = 1;
+  string asset_id = 2;
+  string condition = 3;
+  string action = 4;
+}
+
+// 获取规则请求
+message GetRuleRequest {
+  string id = 1;
+}
+
+// 更新规则请求
+message UpdateRuleRequest {
+  string id = 1;
+  string name = 2;
+  string condition = 3;
+  string action = 4;
+}
+
+// 删除规则请求
+message DeleteRuleRequest {
+  string id = 1;
+}
+
+message DeleteRuleResponse {
+  bool success = 1;
+}
+
+// 列出规则请求
+message ListRulesRequest {
+  string asset_id = 1;
+  bool enabled = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ListRulesResponse {
+  repeated Rule rules = 1;
+  int32 total = 2;
+}
+
+// 启用规则请求
+message EnableRuleRequest {
+  string id = 1;
+}
+
+message EnableRuleResponse {
+  bool success = 1;
+}
+
+// 禁用规则请求
+message DisableRuleRequest {
+  string id = 1;
+}
+
+message DisableRuleResponse {
+  bool success = 1;
+}
+
+// 触发事件请求（内部调用）
+message TriggerEventRequest {
+  string rule_id = 1;
+  string asset_id = 2;
+  map<string, string> data = 3;
+}
+
+message TriggerEventResponse {
+  bool success = 1;
+  string event_id = 2;
+}
+

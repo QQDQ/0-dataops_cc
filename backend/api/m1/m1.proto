@@ -1,0 +1,214 @@
+syntax = "proto3";
+
+package m1;
+
+option go_package = "github.com/emqx/dataops-backend/api/m1;m1";
+
+// M1 Service - 工业数据建模服务
+service M1Service {
+  // 资产管理
+  rpc CreateAsset(CreateAssetRequest) returns (Asset);
+  rpc GetAsset(GetAssetRequest) returns (Asset);
+  rpc UpdateAsset(UpdateAssetRequest) returns (Asset);
+  rpc DeleteAsset(DeleteAssetRequest) returns (DeleteAssetResponse);
+  rpc ListAssets(ListAssetsRequest) returns (ListAssetsResponse);
+  
+  // 设备模板管理
+  rpc CreateTemplate(CreateTemplateRequest) returns (Template);
+  rpc GetTemplate(GetTemplateRequest) returns (Template);
+  rpc UpdateTemplate(UpdateTemplateRequest) returns (Template);
+  rpc DeleteTemplate(DeleteTemplateRequest) returns (DeleteTemplateResponse);
+  rpc ListTemplates(ListTemplatesRequest) returns (ListTemplatesResponse);
+  
+  // 从模板创建设备
+  rpc CreateDeviceFromTemplate(CreateDeviceFromTemplateRequest) returns (Asset);
+  
+  // 映射规则管理
+  rpc GetMappingRules(GetMappingRulesRequest) returns (GetMappingRulesResponse);
+  rpc CreateMappingRule(CreateMappingRuleRequest) returns (MappingRule);
+  rpc UpdateMappingRule(UpdateMappingRuleRequest) returns (MappingRule);
+  rpc DeleteMappingRule(DeleteMappingRuleRequest) returns (DeleteMappingRuleResponse);
+}
+
+// 资产类型
+enum AssetType {
+  ASSET_TYPE_UNSPECIFIED = 0;
+  ASSET_TYPE_GROUP = 1;
+  ASSET_TYPE_DEVICE = 2;
+}
+
+// 资产
+message Asset {
+  string id = 1;
+  string name = 2;
+  AssetType type = 3;
+  string parent_id = 4;
+  map<string, string> metadata = 5;
+  string source = 6; // Direct | Template:xxx
+  int64 created_at = 7;
+  int64 updated_at = 8;
+}
+
+// 创建设备请求
+message CreateAssetRequest {
+  string name = 1;
+  AssetType type = 2;
+  string parent_id = 3;
+  map<string, string> metadata = 4;
+}
+
+// 获取资产请求
+message GetAssetRequest {
+  string id = 1;
+}
+
+// 更新资产请求
+message UpdateAssetRequest {
+  string id = 1;
+  string name = 2;
+  map<string, string> metadata = 3;
+}
+
+// 删除资产请求
+message DeleteAssetRequest {
+  string id = 1;
+}
+
+message DeleteAssetResponse {
+  bool success = 1;
+}
+
+// 列出资产请求
+message ListAssetsRequest {
+  string parent_id = 1;
+  string search = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ListAssetsResponse {
+  repeated Asset assets = 1;
+  int32 total = 2;
+}
+
+// 模板
+message Template {
+  string id = 1;
+  string name = 2;
+  repeated TemplateParameter parameters = 3;
+  map<string, string> metadata = 4;
+  repeated IoTDataPoint iot_data_points = 5;
+  int64 created_at = 6;
+  int64 updated_at = 7;
+}
+
+// 模板参数
+message TemplateParameter {
+  string name = 1;
+  string default_value = 2;
+}
+
+// IoT 数据点
+message IoTDataPoint {
+  string id = 1;
+  string name = 2;
+  string type = 3; // measurement | computed-formula | computed-window
+  string data_type = 4; // integer | double | boolean | string | struct
+  string mapping = 5; // Topic 或 Formula
+}
+
+// 创建模板请求
+message CreateTemplateRequest {
+  string name = 1;
+  repeated TemplateParameter parameters = 2;
+  map<string, string> metadata = 3;
+  repeated IoTDataPoint iot_data_points = 4;
+}
+
+// 获取模板请求
+message GetTemplateRequest {
+  string id = 1;
+}
+
+// 更新模板请求
+message UpdateTemplateRequest {
+  string id = 1;
+  string name = 2;
+  repeated TemplateParameter parameters = 3;
+  map<string, string> metadata = 4;
+  repeated IoTDataPoint iot_data_points = 5;
+}
+
+// 删除模板请求
+message DeleteTemplateRequest {
+  string id = 1;
+}
+
+message DeleteTemplateResponse {
+  bool success = 1;
+}
+
+// 列出模板请求
+message ListTemplatesRequest {
+  string search = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+message ListTemplatesResponse {
+  repeated Template templates = 1;
+  int32 total = 2;
+}
+
+// 从模板创建设备请求
+message CreateDeviceFromTemplateRequest {
+  string template_id = 1;
+  string name = 2;
+  string parent_id = 3;
+  map<string, string> parameters = 4; // 模板参数值
+}
+
+// 映射规则
+message MappingRule {
+  string id = 1;
+  string asset_id = 2;
+  string topic = 3;
+  string payload_path = 4;
+  string data_type = 5;
+  int64 created_at = 6;
+}
+
+// 获取映射规则请求
+message GetMappingRulesRequest {
+  string asset_id = 1;
+}
+
+message GetMappingRulesResponse {
+  repeated MappingRule rules = 1;
+}
+
+// 创建映射规则请求
+message CreateMappingRuleRequest {
+  string asset_id = 1;
+  string topic = 2;
+  string payload_path = 3;
+  string data_type = 4;
+}
+
+// 更新映射规则请求
+message UpdateMappingRuleRequest {
+  string id = 1;
+  string topic = 2;
+  string payload_path = 3;
+  string data_type = 4;
+}
+
+// 删除映射规则请求
+message DeleteMappingRuleRequest {
+  string id = 1;
+}
+
+message DeleteMappingRuleResponse {
+  bool success = 1;
+}
+
